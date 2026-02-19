@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Mobile.MainPage"
+             Title="Recepție Hotel">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+
+        <Label Text="Sistem Gestiune Hotel" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center" />
+
+        <Frame Margin="0,10" Padding="15" CornerRadius="8" BackgroundColor="#F0F4F8">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Adaugă o cameră nouă:" FontAttributes="Bold" FontSize="18" />
+                <Entry x:Name="EntryNumar" Placeholder="Număr Cameră (ex: 105)" />
+                <Entry x:Name="EntryEtaj" Placeholder="Etaj (ex: 1)" Keyboard="Numeric" />
+                <Entry x:Name="EntryTipId" Placeholder="ID Tip Cameră (ex: 1 sau 2)" Keyboard="Numeric" />
+                <Button Text="Salvează Camera" Clicked="OnAdaugaCameraClicked" BackgroundColor="#28A745" TextColor="White" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Vezi Lista Camerelor" 
+                Clicked="OnVeziListaClicked" 
+                BackgroundColor="#007BFF" 
+                TextColor="White" 
+                Margin="0,20,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

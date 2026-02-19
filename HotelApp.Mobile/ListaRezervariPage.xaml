@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Mobile.ListaRezervariPage"
+             Title="Rezervările Mele">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Label Text="Istoric Rezervări" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,10"/>
+
+        <CollectionView x:Name="RezervariCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" BorderColor="LightGray">
+                        <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding DataCheckIn, StringFormat='In: {0:dd/MM/yyyy}'}" FontAttributes="Bold" />
+                                <Label Text="{Binding DataCheckOut, StringFormat='Out: {0:dd/MM/yyyy}'}" />
+                                <Label Text="{Binding CuMicDejun, Converter={StaticResource boolToTextConverter}, ConverterParameter='Mic Dejun'}" FontSize="12" TextColor="Green" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1" Text="Modifică" BackgroundColor="#007BFF" TextColor="White" 
+                                    Clicked="OnEditeazaClicked" CommandParameter="{Binding .}"
+                                    VerticalOptions="Center" HeightRequest="40"/>
+
+                            <Button Grid.Column="2" Text="Anulează" BackgroundColor="Red" TextColor="White"
+                                    Clicked="OnAnuleazaClicked" CommandParameter="{Binding .}"
+                                    VerticalOptions="Center" HeightRequest="40"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

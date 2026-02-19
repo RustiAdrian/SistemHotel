@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Mobile.ListaCamerePage"
+             Title="Lista Camere">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="15">
+
+        <Label Grid.Row="0" Text="Camerele din Hotel" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+
+        <CollectionView Grid.Row="1" x:Name="ListaCamereCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="8" BorderColor="LightGray">
+                        <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10">
+                            <HorizontalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                                <Label Text="Camera:" FontSize="18" />
+                                <Label Text="{Binding NumarCamera}" FontSize="18" FontAttributes="Bold" TextColor="#2B3C5A" />
+                                <Label Text=" | Etaj " FontSize="18" />
+                                <Label Text="{Binding Etaj}" FontSize="18" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+
+                            <Button Grid.Column="1" Text="Editează" BackgroundColor="#007BFF" TextColor="White" 
+                                    HeightRequest="40" Padding="10,0" 
+                                    Clicked="OnEditeazaCameraClicked" 
+                                    CommandParameter="{Binding .}" />
+
+                            <Button Grid.Column="2" Text="Șterge" BackgroundColor="Red" TextColor="White" 
+                                    HeightRequest="40" Padding="10,0" 
+                                    Clicked="OnStergeCameraClicked" 
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

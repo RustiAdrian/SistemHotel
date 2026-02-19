@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Mobile.EditareCameraPage"
+             Title="Modifică Camera">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+        <Label Text="Editează detaliile:" FontAttributes="Bold" FontSize="22" HorizontalOptions="Center" TextColor="#2B3C5A" />
+
+        <Frame Margin="0,10" Padding="15" CornerRadius="8" BackgroundColor="#F0F4F8">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Număr Cameră:" FontAttributes="Bold" />
+                <Entry x:Name="EntryNumar" Placeholder="Ex: 105" />
+
+                <Label Text="Etaj:" FontAttributes="Bold" />
+                <Entry x:Name="EntryEtaj" Keyboard="Numeric" />
+
+                <Label Text="ID Tip Cameră:" FontAttributes="Bold" />
+                <Entry x:Name="EntryTipId" Keyboard="Numeric" />
+
+                <Button Text="Salvează Modificările" Clicked="OnSalveazaClicked" BackgroundColor="#007BFF" TextColor="White" Margin="0,15,0,0" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>

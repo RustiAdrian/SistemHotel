@@ -1,0 +1,49 @@
+﻿@model HotelApp.Web.Models.Rezervare
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Rezervare</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <div class="form-group">
+                <label asp-for="DataCheckIn" class="control-label"></label>
+                <input asp-for="DataCheckIn" class="form-control" />
+                <span asp-validation-for="DataCheckIn" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DataCheckOut" class="control-label"></label>
+                <input asp-for="DataCheckOut" class="form-control" />
+                <span asp-validation-for="DataCheckOut" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientID" class="control-label"></label>
+                <select asp-for="ClientID" class="form-control" asp-items="ViewBag.ClientID"></select>
+                <span asp-validation-for="ClientID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CameraID" class="control-label"></label>
+                <select asp-for="CameraID" class="form-control" asp-items="ViewBag.CameraID"></select>
+                <span asp-validation-for="CameraID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

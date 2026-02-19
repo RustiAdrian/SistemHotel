@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Mobile.ClientPage"
+             Title="Rezervare Nouă">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15">
+            <Label Text="Formular Rezervare" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2B3C5A"/>
+
+            <Label Text="ID-ul tău de Client:" FontAttributes="Bold" />
+            <Entry x:Name="EntryClientId" Placeholder="Ex: 1" Keyboard="Numeric" />
+
+            <Label Text="ID Cameră dorită:" FontAttributes="Bold" />
+            <Entry x:Name="EntryCameraId" Placeholder="Ex: 5" Keyboard="Numeric" />
+
+            <Label Text="Data Check-In:" FontAttributes="Bold" Margin="0,10,0,0"/>
+            <DatePicker x:Name="PickerCheckIn" Format="dd/MM/yyyy" />
+
+            <Label Text="Data Check-Out:" FontAttributes="Bold" />
+            <DatePicker x:Name="PickerCheckOut" Format="dd/MM/yyyy" />
+
+            <Frame BackgroundColor="#F0F4F8" CornerRadius="8" Padding="15" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="15">
+                    <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                        <Switch x:Name="SwitchMicDejun" />
+                        <Label Text="Doresc Mic Dejun" VerticalOptions="Center" FontSize="16"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                        <Switch x:Name="SwitchCuratenie" />
+                        <Label Text="Doresc Curățenie Zilnică" VerticalOptions="Center" FontSize="16"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Trimite Rezervarea" 
+                    Clicked="OnRezervaClicked" 
+                    BackgroundColor="#28A745" 
+                    TextColor="White" 
+                    Margin="0,20,0,0" 
+                    HeightRequest="55" 
+                    FontSize="18" 
+                    FontAttributes="Bold"/>
+            <Button Text="Vezi Rezervările Mele" 
+        Clicked="OnVeziRezervariClicked" 
+        BackgroundColor="#6c757d" 
+        TextColor="White" 
+        Margin="0,10,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

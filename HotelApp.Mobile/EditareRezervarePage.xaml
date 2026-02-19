@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelApp.Mobile.EditareRezervarePage"
+             Title="Modifică Rezervarea">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+        <Label Text="Editează Opțiunile:" FontAttributes="Bold" FontSize="22" HorizontalOptions="Center" TextColor="#2B3C5A" />
+
+        <Frame Margin="0,10" Padding="15" CornerRadius="8" BackgroundColor="#F0F4F8">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Data Check-In:" FontAttributes="Bold" />
+                <DatePicker x:Name="PickerCheckIn" Format="dd/MM/yyyy" />
+
+                <Label Text="Data Check-Out:" FontAttributes="Bold" />
+                <DatePicker x:Name="PickerCheckOut" Format="dd/MM/yyyy" />
+
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Switch x:Name="SwitchMicDejun" />
+                    <Label Text="Mic Dejun" VerticalOptions="Center" FontSize="16"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                    <Switch x:Name="SwitchCuratenie" />
+                    <Label Text="Curățenie Zilnică" VerticalOptions="Center" FontSize="16"/>
+                </HorizontalStackLayout>
+
+                <Button Text="Salvează Modificările" Clicked="OnSalveazaClicked" BackgroundColor="#007BFF" TextColor="White" Margin="0,15,0,0" />
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>

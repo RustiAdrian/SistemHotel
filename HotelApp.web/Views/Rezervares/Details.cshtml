@@ -1,0 +1,51 @@
+﻿@model HotelApp.Web.Models.Rezervare
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Rezervare</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DataCheckIn)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DataCheckIn)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DataCheckOut)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DataCheckOut)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Client)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Client.Email)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Camera)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Camera.NumarCamera)
+        </dd>
+        <dt class="col-sm-2">Opțiuni Extra:</dt>
+        <dd class="col-sm-10">
+            <span class="badge @(Model.CuMicDejun ? "bg-success" : "bg-secondary")">
+                Mic Dejun: @(Model.CuMicDejun ? "DA" : "NU")
+            </span>
+            <span class="badge @(Model.CuCuratenie ? "bg-info text-dark" : "bg-secondary")">
+                Curățenie zilnică: @(Model.CuCuratenie ? "DA" : "NU")
+            </span>
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

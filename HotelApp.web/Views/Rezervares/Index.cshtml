@@ -1,0 +1,63 @@
+﻿@model IEnumerable<HotelApp.Web.Models.Rezervare>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DataCheckIn)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DataCheckOut)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Client)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Camera)
+            </th>
+            <th>@Html.DisplayNameFor(model => model.CuMicDejun)</th>
+            <th>@Html.DisplayNameFor(model => model.CuCuratenie)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataCheckIn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DataCheckOut)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Client.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Camera.NumarCamera)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+                <td>
+                    <input type="checkbox" class="form-check-input" checked="@item.CuMicDejun" disabled />
+                    @(item.CuMicDejun ? "Inclus" : "Fără")
+                </td>
+                <td>
+                    <input type="checkbox" class="form-check-input" checked="@item.CuCuratenie" disabled />
+                    @(item.CuCuratenie ? "Inclus" : "Fără")
+                </td>
+        </tr>
+}
+    </tbody>
+</table>
